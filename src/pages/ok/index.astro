@@ -1,0 +1,33 @@
+---
+import AsyncWeatherOk from "./src/lib/AsyncWeatherOk.svelte"
+import Nav from "./src/lib/Nav.astro"
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<Nav />
+		<h1>Ok</h1>
+		<ul>
+			<li>svelte:boundary</li>
+			<li>&lcub;#snippet pending()&rcub; outside of svelte:boundary</li>
+		</ul>
+		<h3>client:only</h3>
+		(actually should work outside of Stackblitz)
+		<AsyncWeatherOk client:only={'svelte'} />
+		<h3>client:idle</h3>
+		<AsyncWeatherOk client:idle />
+		<h3>client:load</h3>
+		<AsyncWeatherOk client:load />
+		<h3>client:visible</h3>
+		<AsyncWeatherOk client:visible />
+		<h3>client:idle + server:defer</h3>
+		<AsyncWeatherOk client:visible server:defer />
+	</body>
+</html>

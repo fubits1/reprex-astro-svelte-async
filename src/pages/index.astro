@@ -1,0 +1,31 @@
+---
+import AsyncWeatherBad from "./src/lib/AsyncWeatherBad.svelte"
+import Nav from "./src/lib/Nav.astro"
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<Nav />
+		<h1>Reproducable Example</h1>
+		<p>Problem with async Svelte in Astro</p>
+		<ul>
+			<li>
+				<a href="/bad">AsyncWeatherBad.astro</a> throws
+			</li>
+			<li>
+				<a href="/ok">AsyncWeatherOk.svelte</a> works</a>
+			</li>
+			<li>
+				<a href="/simple">AsyncWeatherSimple.svelte</a> works</a>
+			</li>
+		</ul>
+		<blockquote>main difference is whether a &lcub;#snippet pending()&rcub; is nested within a svelte:boundary (error) or not (works)</blockquote>
+	</body>
+</html>
