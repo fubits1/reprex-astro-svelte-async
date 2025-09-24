@@ -1,5 +1,5 @@
 ---
-import AsyncWeatherBad from "./src/lib/AsyncWeatherBad.svelte"
+import SimpleTest from "./src/lib/SimpleTest.svelte"
 import Nav from "./src/lib/Nav.astro"
 ---
 
@@ -27,5 +27,14 @@ import Nav from "./src/lib/Nav.astro"
 			</li>
 		</ul>
 		<blockquote>main difference is whether a &lcub;#snippet pending()&rcub; is nested within a svelte:boundary (error) or not (works)</blockquote>
+
+		<p><strong>However</strong>, a simpler component with boundary + pending() just works:</p>
+
+		<SimpleTest client:only />
+		<SimpleTest client:idle />
+		<SimpleTest client:load />
+		<SimpleTest client:visible />
+		<!--  <SimpleTest server:defer client:idle /> -->
+
 	</body>
 </html>
