@@ -13,8 +13,9 @@ import Nav from "./src/lib/Nav.astro"
 	</head>
 	<body>
 		<Nav />
-		<h1>Reproducable Example</h1>
-		<p>Problem with async Svelte in Astro</p>
+		<h2>Reprex: Problem with async Svelte in Astro</h2>
+		<p>initially appeared <a href="https://fubits.dev/svelte-async-ssr/" target="_blank">here</a></p>
+		<h3>Examples with Components:</h3>
 		<ul>
 			<li>
 				<a href="/bad">AsyncWeatherBad.astro</a> throws
@@ -26,9 +27,10 @@ import Nav from "./src/lib/Nav.astro"
 				<a href="/simple">AsyncWeatherSimple.svelte</a> works</a>
 			</li>
 		</ul>
-		<blockquote>main difference is whether a &lcub;#snippet pending()&rcub; is nested within a svelte:boundary (error) or not (works)</blockquote>
+		<blockquote>main difference seems to be whether a &lcub;#snippet pending()&rcub; is nested within a svelte:boundary (error) or not (works)</blockquote>
 
-		<p><strong>However</strong>, a simpler component with boundary + pending() just works:</p>
+		<blockquote><strong>update:</strong> turns out, hydration also breaks in "/ok" and "/simple".<br>client:only does *not* work here, but *does* work <a href="https://fubits.dev/svelte-async-weather/" target="_blank">here</a></blockquote>
+		<p><strong>However</strong>, a simpler component with boundary + pending() should work:</p>
 
 		<SimpleTest client:only />
 		<SimpleTest client:idle />
@@ -36,5 +38,6 @@ import Nav from "./src/lib/Nav.astro"
 		<SimpleTest client:visible />
 		<!--  <SimpleTest server:defer client:idle /> -->
 
+		<p><strong>strange</strong> - doesn't work here (or locally) but the same component renders properly in a <code>mdx</code> <a href="https://fubits.dev/notes/svelte-5-patterns-async-remote/" target="_blank">entry of a content collection</a> ...</p>
 	</body>
 </html>
